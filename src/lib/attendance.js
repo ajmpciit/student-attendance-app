@@ -35,7 +35,7 @@ export function markAttendance(records, studentId, status) {
 }
 
 // TRIGGER ERROR HERE
-export function isEligibleForExam(records, threshold = 75) {
+/* export function isEligibleForExam(records, threshold = 75) {
   if (typeof threshold !== 'number' || threshold < 0 || threshold > 100) {
     throw new Error('Threshold must be between 0 and 100');
   }
