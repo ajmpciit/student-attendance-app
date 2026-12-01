@@ -1,9 +1,12 @@
 pipeline {
-    agent any
+    agent any 
+    options{
+        copyArtifactPermission('CD-React-App')
+        }
 
     tools {
         // This must match the NodeJS tool name configured in Jenkins (e.g., 'node20')
-        nodejs 'nodejs' 
+        nodejs 'NodeJS-24' 
     }
 
     environment {
@@ -43,19 +46,15 @@ pipeline {
             environment {
                 scannerHome = tool 'SonarQube Scanner'
         }
-             steps {
-        withSonarQubeEnv('SonarQube') {
-            sh "${scannerHome}/bin/sonar-scanner -Dsonar.qualitygate.wait=true"
-             }
-        }
             // ONLY run on the main branch
-            // when { branch 'main' }
-            // steps {
-            //     withSonarQubeEnv('SonarQube') {
-            //         // Assuming npx is available
-            //         sh 'npx sonar-scanner'
-            //     }
-            // }
+            when { branch 'main' }
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                     // Assuming npx is available
+                     sh "${scannerHome}/bin/sonar-scanner -Dsonar.qualitygate.wait=true"
+                     sh 'npx sonar-scanner'
+                }
+            }
         }
 
         stage('Quality Gate') {
