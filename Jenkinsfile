@@ -24,7 +24,7 @@ pipeline {
             steps {
                 sh 'npm install --legacy-peer-deps'
                 // Combining test and coverage (assuming your package.json handles this)
-                sh 'npm run test:coverage' 
+                sh 'npm run coverage'
                 sh 'npm install --include=dev'
             }
         }
