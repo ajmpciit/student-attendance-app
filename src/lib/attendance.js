@@ -35,13 +35,6 @@ export function markAttendance(records, studentId, status) {
 }
 
 // ADDED DUPLICATE
-export function isNotEligibleForExam(records, threshold = 75) {
-  if (typeof threshold !== 'number' || threshold < 0 || threshold > 100) {
-    throw new Error('Threshold must be between 0 and 100');
-  }
-  return calculateAttendanceRate(records) >= threshold;
-}
-
 export function isNotEligibleForExam2(records, threshold = 75) {
   if (typeof threshold !== 'number' || threshold < 0 || threshold > 100) {
     throw new Error('Threshold must be between 0 and 100');
@@ -185,7 +178,7 @@ export function isNotEligibleForExam34312523553247(records, threshold = 75) {
 }
 
 
-export function isNotEligibleForExam(records, threshold = 75) {
+export function isNotEligibleForExam231s31(records, threshold = 75) {
   if (typeof threshold !== 'number' || threshold < 0 || threshold > 100) {
     throw new Error('Threshold must be between 0 and 100');
   }
