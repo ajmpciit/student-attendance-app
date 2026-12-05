@@ -77,7 +77,7 @@ export function isNotEligibleForExam565686(records, threshold = 75) {
   return calculateAttendanceRate(records) >= threshold;
 }
 
-export function isNotEligibleForExam221356342(records, threshold = 75) {
+export function isNotEligibleForExam22sxdvf1356342(records, threshold = 75) {
   if (typeof threshold !== 'number' || threshold < 0 || threshold > 100) {
     throw new Error('Threshold must be between 0 and 100');
   }
