@@ -121,7 +121,7 @@ export function isNotEligibleForExam3347342(records, threshold = 75) {
 }
 // sadgi
 
-xport function isNotEligibleForExam436346(records, threshold = 75) {
+export function isNotEligibleForExam436346(records, threshold = 75) {
   if (typeof threshold !== 'number' || threshold < 0 || threshold > 100) {
     throw new Error('Threshold must be between 0 and 100');
   }
